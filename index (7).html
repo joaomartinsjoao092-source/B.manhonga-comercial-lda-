@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.manhonga comercial ruvuma 2</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #2980b9;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --whatsapp: #25D366;
+            --bg: #f5f7fa;
+            --card: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            background-color: var(--card);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            padding: 25px;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            color: var(--primary);
+            font-size: 22px;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .price-tag {
+            background-color: #e8f4fd;
+            color: var(--accent);
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 14px;
+            text-align: left;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .btn-add {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn-add:hover { background-color: #216b9e; }
+
+        .dashboard {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(42, 82, 152, 0.2);
+        }
+
+        .dashboard-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-item:last-child { margin-bottom: 0; }
+
+        .dashboard-label { font-size: 14px; opacity: 0.9; }
+        .dashboard-value { font-size: 20px; font-weight: 700; }
+
+        .history-section {
+            text-align: left;
+            margin-bottom: 20px;
+            max-height: 150px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #fafafa;
+        }
+
+        .history-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .history-item {
+            font-size: 13px;
+            padding: 6px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .history-item:last-child { border-bottom: none; }
+
+        .actions {
+            border-top: 2px solid #edf2f7;
+            padding-top: 20px;
+        }
+
+        .btn-close {
+            background-color: var(--primary);
+            color: white;
+        }
+        .btn-close:hover { background-color: #1a252f; }
+
+        .btn-clear {
+            background-color: transparent;
+            color: var(--danger);
+            border: 1px solid var(--danger);
+            padding: 10px;
+            font-size: 14px;
+        }
+        .btn-clear:hover { background-color: #fff5f5; }
+
+        .whatsapp-zone {
+            display: none;
+            margin-top: 15px;
+            background-color: #e6f9ed;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #c3f2d2;
+        }
+
+        .whatsapp-zone p {
+            margin: 0 0 10px 0;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1e7e34;
+        }
+
+        .btn-wa {
+            background-color: var(--whatsapp);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-wa:hover { background-color: #1ebe57; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <h1>B.manhonga comercial</h1>
+        <p>Ruvuma 2</p>
+        <div class="price-tag">1 Saco = 520 MT</div>
+    </div>
+
+    <div class="form-group">
+        <label for="sacosVendidos">Quantidade de Sacos Vendidos:</label>
+        <input type="number" id="sacosVendidos" placeholder="Ex: 10" min="1" inputmode="numeric">
+    </div>
+    <button class="btn btn-add" onclick="adicionarVenda()">+ Registar Venda</button>
+
+    <div class="dashboard">
+        <div class="dashboard-item">
+            <span class="dashboard-label">Total de Sacos:</span>
+            <span class="dashboard-value" id="totalSacos">0</span>
+        </div>
+        <div class="dashboard-item">
+            <span class="dashboard-label">Faturamento Total:</span>
+            <span class="dashboard-value"><span id="totalFaturamento">0</span> MT</span>
+        </div>
+    </div>
+
+    <div class="history-title">Histórico de Registos:</div>
+    <div class="history-section" id="historico">
+        <div id="placeholder-history" style="color: #94a3b8; font-size: 13px; text-align: center; padding: 10px;">Nenhuma venda registada ainda.</div>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-close" onclick="mostrarFecho()">🔒 Fechar o Dia</button>
+        <button class="btn btn-clear" onclick="reiniciarDia()">Zerar Dados de Hoje</button>
+    </div>
+
+    <div class="whatsapp-zone" id="whatsappZone">
+        <p>Selecione os números para enviar o faturamento:</p>
+        <button class="btn btn-wa" onclick="enviarRelatorio('258870367237')">📱 Enviar para 870 367 237</button>
+        <button class="btn btn-wa" onclick="enviarRelatorio('258861791980')">📱 Enviar para 861 179 198</button>
+    </div>
+</div>
+
+<script>
+    const PRECO_SACO = 520;
+    let totalSacos = 0;
+    let vendasLog = [];
+
+    function adicionarVenda() {
+        const input = document.getElementById('sacosVendidos');
+        const qtd = parseInt(input.value);
+
+        if (isNaN(qtd) || qtd <= 0) {
+            alert('Por favor, introduza uma quantidade válida de sacos.');
+            return;
+        }
+
+        // Cálculos
+        totalSacos += qtd;
+        const valorVenda = qtd * PRECO_SACO;
+        const faturamentoTotal = totalSacos * PRECO_SACO;
+
+        // Hora atual do registo
+        const agora = new Date();
+        const horaFormated = agora.getHours().toString().padStart(2, '0') + ':' + agora.getMinutes().toString().padStart(2, '0');
+
+        // Adicionar ao histórico interno
+        vendasLog.push({ hora: horaFormated, qtd: qtd, valor: valorVenda });
+
+        // Atualizar painel principal
+        document.getElementById('totalSacos').innerText = totalSacos;
+        document.getElementById('totalFaturamento').innerText = faturamentoTotal.toLocaleString('pt-MZ');
+
+        // Atualizar lista visual do histórico
+        atualizarHistoricoVisual();
+
+        // Limpar campo e recolher botões de envio se estiverem abertos
+        input.value = '';
+        document.getElementById('whatsappZone').style.display = 'none';
+    }
+
+    function atualizarHistoricoVisual() {
+        const historicoDiv = document.getElementById('historico');
+        const placeholder = document.getElementById('placeholder-history');
+        
+        if (placeholder) placeholder.remove();
+
+        // Pega o último item adicionado
+        const ultimaVenda = vendasLog[vendasLog.length - 1];
+        
+        const itemHtml = `
+            <div class="history-item">
+                <span>⏰ ${ultimaVenda.hora} - Venda de <b>${ultimaVenda.qtd}</b> sacos</span>
+                <span style="color: var(--success); font-weight:600;">+ ${ultimaVenda.valor.toLocaleString('pt-MZ')} MT</span>
+            </div>
+        `;
+        
+        historicoDiv.insertAdjacentHTML('afterbegin', itemHtml);
+    }
+
+    function mostrarFecho() {
+        if (totalSacos === 0) {
+            alert('Não pode fechar o dia sem registar nenhuma venda.');
+            return;
+        }
+        document.getElementById('whatsappZone').style.display = 'block';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+
+    function enviarRelatorio(numero) {
+        const faturamentoTotal = totalSacos * PRECO_SACO;
+        const dataAtual = new Date().toLocaleDateString('pt-MZ');
+        
+        // Montagem do texto formatado para o WhatsApp
+        let texto = `*FECHAMENTO DIÁRIO*%0A`;
+        texto += `*Empresa:* B.manhonga comercial ruvuma 2%0A`;
+        texto += `*Data:* ${dataAtual}%0A`;
+        texto += `-----------------------------------%0A`;
+        texto += `📦 *Total de sacos vendidos:* ${totalSacos}%0A`;
+        texto += `💰 *Faturamento do Dia:* *${faturamentoTotal.toLocaleString('pt-MZ')} MT*%0A`;
+        texto += `-----------------------------------%0A`;
+        texto += `_Movimento controlado com sucesso._`;
+
+        // Link da API do WhatsApp com o código de Moçambique (258)
+        const url = `https://wa.me/${numero}?text=${texto}`;
+        
+        window.open(url, '_blank');
+    }
+
+    function reiniciarDia() {
+        if (confirm('Aviso: Isto vai limpar todas as vendas e zerar o painel para um novo dia. Continuar?')) {
+            totalSacos = 0;
+            vendasLog = [];
+            document.getElementById('totalSacos').innerText = '0';
+            document.getElementById('totalFaturamento').innerText = '0';
+            document.getElementById('whatsappZone').style.display = 'none';
+            document.getElementById('historico').innerHTML = `
+                <div id="placeholder-history" style="color: #94a3b8; font-size: 13px; text-align: center; padding: 10px;">Nenhuma venda registada ainda.</div>
+            `;
+        }
+    }
+</script>
+
+</body>
+</html>
